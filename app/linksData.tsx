@@ -4,8 +4,31 @@ import {
   FaInstagram,
   FaTiktok,
   FaGlobe,
+  FaImage,
+  FaPaw,
 } from "react-icons/fa6";
-import { LinkItem } from "./types";
+import { LinkItem, ShopItem } from "./types";
+
+export const shops: ShopItem[] = [
+  {
+    title: "IRON ERA posters",
+    tag: "Gym posters",
+    prompt: "Retro gym posters and workout plan prints for your wall.",
+    cta: "Shop posters",
+    href: "https://tifelogs.etsy.com",
+    bg: "var(--color-sun)",
+    icon: FaImage,
+  },
+  {
+    title: "Thawtail",
+    tag: "Dog gear",
+    prompt: "Warm coats and gear to keep your dog cozy all winter.",
+    cta: "Shop Thawtail",
+    href: "https://thawtail.store",
+    bg: "var(--color-lilac)",
+    icon: FaPaw,
+  },
+];
 
 export const TRAINING_PLAN_URL =
   "https://app.notion.com/p/Training-Plan-40cf4ab2ca6581c68f34f6fbe11b2053?source=copy_link";
@@ -25,7 +48,7 @@ export const week = [
 export const links: LinkItem[] = [
   {
     title: "TifeLogs on YouTube",
-    prompt: "A new vlog every week. See what my week looks like.",
+    prompt: "A new gym log every day. Watch the whole journey.",
     cta: "Watch",
     href: "https://www.youtube.com/@TifeLogs/",
     brand: "#ff0033",
@@ -49,7 +72,7 @@ export const links: LinkItem[] = [
   },
   {
     title: "TikTok",
-    prompt: "Quick clips between the vlogs.",
+    prompt: "Quick clips between the logs.",
     cta: "Watch",
     href: "https://www.tiktok.com/@tifelogs",
     brand: "#25f4ee",
@@ -57,7 +80,7 @@ export const links: LinkItem[] = [
   },
   {
     title: "qayyax.xyz",
-    prompt: "More more about me.",
+    prompt: "More about me and what I build.",
     cta: "Visit",
     href: "https://qayyax.xyz",
     brand: "#2a3fe0",

@@ -2,25 +2,84 @@
 
 @theme inline {
   --color-court: #691a96;
+  --color-night: #1d0838;
   --color-deep: #0b1030;
-  --color-paper: #f7f5ef;
+  --color-grape: #3a1166;
+  --color-lilac: #d9c2ff;
+  --color-paper: #f7f1e3;
   --color-sun: #ffd84d;
+  --color-hot: #ff6ad5;
   --font-display: var(--font-bricolage);
   --font-hand: var(--font-caveat);
+  --font-retro: var(--font-comic);
 }
 
 html {
-  background: var(--color-court);
+  background: var(--color-night);
 }
+
 body {
-  background: var(--color-court);
+  min-height: 100dvh;
   color: var(--color-paper);
   font-family: var(--font-display), system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 120% 60% at 50% -10%, #9b3fd1 0%, transparent 60%),
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.07) 1px, transparent 0) 0 0 / 18px 18px,
+    linear-gradient(180deg, var(--color-court) 0%, var(--color-grape) 45%, var(--color-night) 100%);
+  background-attachment: fixed;
+}
+
+/* retro perspective grid fading in at the bottom of the page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 38vh;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(transparent 0 calc(100% - 1px), rgb(255 106 213 / 0.35) 0) 0 0 / 100% 28px,
+    linear-gradient(90deg, transparent 0 calc(100% - 1px), rgb(255 106 213 / 0.35) 0) 50% 0 / 56px 100%;
+  transform: perspective(300px) rotateX(60deg);
+  transform-origin: bottom;
+  mask-image: linear-gradient(transparent, black 70%);
 }
 
 a:focus-visible {
   outline: 3px solid var(--color-sun);
   outline-offset: 3px;
+}
+
+/* chunky retro sticker card */
+.retro-card {
+  border: 3px solid var(--color-night);
+  box-shadow: 6px 6px 0 0 var(--color-night);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.retro-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 0 var(--color-night);
+}
+.retro-card:active {
+  transform: translate(3px, 3px);
+  box-shadow: 3px 3px 0 0 var(--color-night);
+}
+
+/* striped retro sun */
+.retro-sun {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 58%,
+      var(--color-court) 58% 62%,
+      transparent 62% 70%,
+      var(--color-court) 70% 75%,
+      transparent 75% 83%,
+      var(--color-court) 83% 89%
+    ),
+    linear-gradient(180deg, var(--color-sun), var(--color-hot));
 }
 
 @keyframes pop {
@@ -33,13 +92,15 @@ a:focus-visible {
     transform: none;
   }
 }
-.pill {
+.pill,
+.rise {
   animation: pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--i) * 70ms + 200ms);
+  animation-delay: calc(var(--i, 0) * 70ms + 150ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pill {
+  .pill,
+  .rise {
     animation: none;
   }
   * {
