@@ -24,7 +24,7 @@ export const shops: ShopItem[] = [
     tag: "On Amazon",
     prompt: "The supplements, equipment and gym wear I train with.",
     cta: "See my gear",
-    href: "https://qayyax.xyz/#gear",
+    href: "https://qayyax.xyz/gear",
     bg: "var(--color-lilac)",
     icon: FaDumbbell,
   },
