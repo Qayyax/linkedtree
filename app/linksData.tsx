@@ -5,7 +5,7 @@ import {
   FaTiktok,
   FaGlobe,
   FaImage,
-  FaPaw,
+  FaDumbbell,
 } from "react-icons/fa6";
 import { LinkItem, ShopItem } from "./types";
 
@@ -20,13 +20,13 @@ export const shops: ShopItem[] = [
     icon: FaImage,
   },
   {
-    title: "Thawtail",
-    tag: "Dog gear",
-    prompt: "Warm coats and gear to keep your dog cozy all winter.",
-    cta: "Shop Thawtail",
-    href: "https://thawtail.store",
+    title: "My gear",
+    tag: "On Amazon",
+    prompt: "The supplements, equipment and gym wear I train with.",
+    cta: "See my gear",
+    href: "https://qayyax.xyz/#gear",
     bg: "var(--color-lilac)",
-    icon: FaPaw,
+    icon: FaDumbbell,
   },
 ];
 
