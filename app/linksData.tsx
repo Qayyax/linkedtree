@@ -32,7 +32,7 @@ export const shops: ShopItem[] = [
 
 export const TRAINING_PLAN_URL =
   "https://app.notion.com/p/Training-Plan-40cf4ab2ca6581c68f34f6fbe11b2053?source=copy_link";
-export const COFFEE_URL = "https://coff.ee/qayyax";
+export const COFFEE_URL = "https://buymeacoffee.com/qayyax";
 export const EMAIL = "qayyax@gmail.com";
 
 export const week = [
